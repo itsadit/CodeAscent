@@ -104,3 +104,6 @@ export async function isAuthenticated() {
   const user = await getCurrentUser();
   return !!user; // for changing it to truthy value to boolean
 }
+
+
+

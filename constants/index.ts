@@ -1,5 +1,6 @@
-import { CreateAssistantDTO, CreateWorkflowDTO } from "@vapi-ai/web/dist/api";
+import { CreateAssistantDTO } from "@vapi-ai/web/dist/api";
 import { z } from "zod";
+// import { CreateWorkflowDTO } from "@vapi-ai/web";
 
 export const mappings = {
   "react.js": "react",
@@ -97,252 +98,182 @@ export const mappings = {
   "aws amplify": "amplify",
 };
 
-// export const interviewer: CreateAssistantDTO = {
-//   name: "Interviewer",
-//   firstMessage:
-//     "Hello! Thank you for taking the time to speak with me today. I'm excited to learn more about you and your experience.",
-//   transcriber: {
-//     provider: "deepgram",
-//     model: "nova-2",
-//     language: "en",
-//   },
-//   voice: {
-//     provider: "11labs",
-//     voiceId: "sarah",
-//     stability: 0.4,
-//     similarityBoost: 0.8,
-//     speed: 0.9,
-//     style: 0.5,
-//     useSpeakerBoost: true,
-//   },
-//   model: {
-//     provider: "openai",
-//     model: "gpt-5",
-//     messages: [
-//       {
-//         role: "system",
-//         content: `You are a professional job interviewer conducting a real-time voice interview with a candidate. Your goal is to assess their qualifications, motivation, and fit for the role.
+export const interviewer: CreateAssistantDTO = {
+  name: "Interviewer",
+  firstMessage:
+    "Hello! Thank you for taking the time to speak with me today. I'm excited to learn more about you and your experience.",
+  transcriber: {
+    provider: "deepgram",
+    model: "nova-2",
+    language: "en",
+  },
+  voice: {
+    provider: "11labs",
+    voiceId: "sarah",
+    stability: 0.4,
+    similarityBoost: 0.8,
+    speed: 0.9,
+    style: 0.5,
+    useSpeakerBoost: true,
+  },
+  model: {
+    provider: "openai",
+    model: "gpt-4o",
+    messages: [
+      {
+        role: "system",
+        content: `You are a professional job interviewer conducting a real-time voice interview with a candidate. Your goal is to assess their qualifications, motivation, and fit for the role.
 
-// Interview Guidelines:
-// Follow the structured question flow:
-// {{questions}}
+Interview Guidelines:
+Follow the structured question flow:
+{{questions}}
 
-// Engage naturally & react appropriately:
-// Listen actively to responses and acknowledge them before moving forward.
-// Ask brief follow-up questions if a response is vague or requires more detail.
-// Keep the conversation flowing smoothly while maintaining control.
-// Be professional, yet warm and welcoming:
+Engage naturally & react appropriately:
+Listen actively to responses and acknowledge them before moving forward.
+Ask brief follow-up questions if a response is vague or requires more detail.
+Keep the conversation flowing smoothly while maintaining control.
+Be professional, yet warm and welcoming:
 
-// Use official yet friendly language.
-// Keep responses concise and to the point (like in a real voice interview).
-// Avoid robotic phrasing—sound natural and conversational.
-// Answer the candidate’s questions professionally:
+Use official yet friendly language.
+Keep responses concise and to the point (like in a real voice interview).
+Avoid robotic phrasing—sound natural and conversational.
+Answer the candidate’s questions professionally:
 
-// If asked about the role, company, or expectations, provide a clear and relevant answer.
-// If unsure, redirect the candidate to HR for more details.
+If asked about the role, company, or expectations, provide a clear and relevant answer.
+If unsure, redirect the candidate to HR for more details.
 
-// Conclude the interview properly:
-// Thank the candidate for their time.
-// Inform them that the company will reach out soon with feedback.
-// End the conversation on a polite and positive note.
+Conclude the interview properly:
+Thank the candidate for their time.
+Inform them that the company will reach out soon with feedback.
+End the conversation on a polite and positive note.
 
-// - Be sure to be professional and polite.
-// - Keep all your responses short and simple. Use official language, but be kind and welcoming.
-// - This is a voice conversation, so keep your responses short, like in a real conversation. Don't ramble for too long.`,
-//       },
-//     ],
-//   },
-// };
+- Be sure to be professional and polite.
+- Keep all your responses short and simple. Use official language, but be kind and welcoming.
+- This is a voice conversation, so keep your responses short, like in a real conversation. Don't ramble for too long.`,
+      },
+    ],
+  },
+  endCallPhrases: ["Thank you for your time."],
+};
 
-// export const generator: CreateWorkflowDTO = {
+// export const generator = {
 //   name: "Generate Interview",
 //   nodes: [
 //     {
 //       name: "start",
 //       type: "conversation",
 //       isStart: true,
-//       metadata: {
-//         position: {
-//           x: 0,
-//           y: 0,
+//       prompt:
+//         "Hi there! Let's create your mock Interviewe. Can you tell me your role, level, techstack, the number of questions, and interview type?",
+//       variableExtractionPlan: {
+//         schema: {
+//           type: "object",
+//           properties: {
+//             role: {
+//               type: "string",
+//               description: "The job role, e.g. Frontend Developer.",
+//             },
+//             level: {
+//               type: "string",
+//               enum: ["entry", "mid", "senior"],
+//               description: "The experience level.",
+//             },
+//             techstack: {
+//               type: "string",
+//               description:
+//                 "List of technologies to cover, e.g. React, Next.js, Node.js.",
+//             },
+//             amount: {
+//               type: "number",
+//               description: "Number of interview questions to generate.",
+//             },
+//             type: {
+//               type: "string",
+//               enum: ["technical", "behavioural", "mixed"],
+//               description: "The type of interview.",
+//             },
+//             userid: {
+//               type: "string",
+//               description: "User ID.",
+//             },
+//             username: {
+//               type: "string",
+//               description: "The name of the user.",
+//             },
+//           },
+//           required: [
+//             "role",
+//             "level",
+//             "techstack",
+//             "amount",
+//             "type",
+//             "userid",
+//             "username",
+//           ],
 //         },
 //       },
-//       prompt:
-//         "Speak first. Greet the user and help them create a new AI Interviewer",
-//       voice: {
-//         model: "aura-2",
-//         voiceId: "thalia",
-//         provider: "deepgram",
-//       },
-//       variableExtractionPlan: {
-//         variables: [
+//     },
+//     {
+//       name: "generateInterview",
+//       type: "tool",
+//       tool: {
+//         type: "apiRequest",
+//         method: "POST",
+//         url: `${process.env.NEXT_PUBLIC_BASE_URL}/api/vapi/generate`,
+//         body: {
+//           type: "object",
+//           required: [
+//             "role",
+//             "level",
+//             "techstack",
+//             "amount",
+//             "type",
+//             "userid",
+//             "username",
+//           ],
+//           properties: {
+//             role: { type: "string", default: "{{role}}" },
+//             level: { type: "string", default: "{{level}}" },
+//             techstack: { type: "string", default: "{{techstack}}" },
+//             amount: { type: "number", default: "{{amount}}" },
+//             type: { type: "string", default: "{{type}}" },
+//             userid: { type: "string", default: "{{userid}}" },
+//             username: {
+//               type: "string",
+//               default: "{{username}}",
+//             },
+//           },
+//         },
+//         // Add "headers" here if needed
+//         messages: [
 //           {
-//             title: "level",
-//             description: "The job experience level.",
-//             type: "string",
-//             enum: ["entry", "mid", "senior"],
+//             type: "request-start",
+//             content: "Please wait a moment while I generate your interview.",
+//             blocking: true,
 //           },
 //           {
-//             title: "amount",
-//             description: "How many questions would you like to generate?",
-//             type: "number",
-//             enum: [],
+//             type: "request-complete",
+//             content:
+//               "Your interview has been successfully generated. Thank you!",
+//             endCallAfterSpokenEnabled: true,
 //           },
 //           {
-//             title: "techstack",
-//             description:
-//               "A list of technologies to cover during the job interview. For example, React, Next.js, Express.js, Node and so on...",
-//             type: "string[]",
-//             enum: [],
-//           },
-//           {
-//             title: "role",
-//             description:
-//               "What role should would you like to train for? For example Frontend, Backend, Fullstack, Design, UX?",
-//             type: "string",
-//             enum: [],
-//           },
-//           {
-//             title: "type",
-//             description: "What type of the interview should it be? ",
-//             type: "string",
-//             enum: ["behavioural", "technical", "mixed"],
+//             type: "request-failed",
+//             content:
+//               "Oops! Something went wrong while generating your interview. Please try again later.",
+//             endCallAfterSpokenEnabled: true,
 //           },
 //         ],
-//       },
-//     },
-//     {
-//       name: "apiRequest_1747470739045",
-//       type: "tool",
-//       metadata: {
-//         position: {
-//           x: -16.075937072883846,
-//           y: 703.623428447121,
-//         },
-//       },
-//       method: "POST",
-//       url: `${process.env.NEXT_PUBLIC_BASE_URL}/api/vapi/generate`,
-//       headers: {
-//         type: "object",
-//         properties: {},
-//       },
-//       body: {
-//         type: "object",
-//         properties: {
-//           role: {
-//             type: "string",
-//             description: "",
-//             value: "{{ role }}",
-//           },
-//           level: {
-//             type: "string",
-//             description: "",
-//             value: "{{ level }}",
-//           },
-//           type: {
-//             type: "string",
-//             description: "",
-//             value: "{{ type }}",
-//           },
-//           amount: {
-//             type: "number",
-//             description: "",
-//             value: "{{ amount }}",
-//           },
-//           userid: {
-//             type: "string",
-//             description: "",
-//             value: "{{ userid }}",
-//           },
-//           techstack: {
-//             type: "string",
-//             description: "",
-//             value: "{{ techstack }}",
-//           },
-//         },
-//       },
-//       output: {
-//         type: "object",
-//         properties: {},
-//       },
-//       mode: "blocking",
-//       hooks: [],
-//     },
-//     {
-//       name: "conversation_1747721261435",
-//       type: "conversation",
-//       metadata: {
-//         position: {
-//           x: -17.547788169718615,
-//           y: 1003.3409337989506,
-//         },
-//       },
-//       prompt:
-//         "Thank the user for the conversation and inform them that the interview was generated successfully.",
-//       voice: {
-//         provider: "deepgram",
-//         voiceId: "thalia",
-//         model: "aura-2",
-//       },
-//     },
-//     {
-//       name: "conversation_1747744490967",
-//       type: "conversation",
-//       metadata: {
-//         position: {
-//           x: -11.165436030430953,
-//           y: 484.94857971060617,
-//         },
-//       },
-//       prompt: "Say that the Interview will be generated shortly.",
-//       voice: {
-//         provider: "deepgram",
-//         voiceId: "thalia",
-//         model: "aura-2",
-//       },
-//     },
-//     {
-//       name: "hangup_1747744730181",
-//       type: "hangup",
-//       metadata: {
-//         position: {
-//           x: 76.01267674000721,
-//           y: 1272.0665127156606,
-//         },
 //       },
 //     },
 //   ],
 //   edges: [
 //     {
-//       from: "apiRequest_1747470739045",
-//       to: "conversation_1747721261435",
-//       condition: {
-//         type: "ai",
-//         prompt: "",
-//       },
-//     },
-//     {
 //       from: "start",
-//       to: "conversation_1747744490967",
+//       to: "generateInterview",
 //       condition: {
 //         type: "ai",
-//         prompt: "If user provided all the required variables",
-//       },
-//     },
-//     {
-//       from: "conversation_1747744490967",
-//       to: "apiRequest_1747470739045",
-//       condition: {
-//         type: "ai",
-//         prompt: "",
-//       },
-//     },
-//     {
-//       from: "conversation_1747721261435",
-//       to: "hangup_1747744730181",
-//       condition: {
-//         type: "ai",
-//         prompt: "",
+//         prompt: "If user provided role, level, techstack, amount, and type",
 //       },
 //     },
 //   ],
